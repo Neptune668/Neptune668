@@ -1,0 +1,36 @@
+# ==========================================
+# Gmall Product 服务开发环境配置
+# 规格管理、品牌管理模块复用 gmall-product 服务配置
+# 配置在 Nacos 中的 DataId: gmall-product-dev.yml
+# ==========================================
+
+# MyBatis Plus 配置
+mybatis-plus:
+  # Mapper XML文件位置（即使当前不使用XML，保留扫描路径以便后续扩展）
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    # 数据库字段下划线转驼峰
+    map-underscore-to-camel-case: true
+    # SQL日志输出
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      # 逻辑删除字段名
+      logic-delete-field: isDeleted
+      # 删除后的值
+      logic-delete-value: 1
+      # 未删除的值
+      logic-not-delete-value: 0
+    # 关闭 MyBatis Plus Banner
+    banner: false
+
+# 日志级别配置
+logging:
+  level:
+    # 商品模块debug级别日志，输出详细业务参数和处理结果
+    com.atguigu.gmall.product: debug
+    # MyBatis SQL日志
+    com.atguigu.gmall.product.brand.mapper: debug
+    com.atguigu.gmall.product.spec.mapper: debug
+    com.atguigu.gmall.product.category.mapper: debug
+    com.atguigu.gmall.product.info.mapper: debug
